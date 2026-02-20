@@ -1,0 +1,29 @@
+# Source: opentelemetry-demo/charts/opensearch/templates/service.yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: opensearch
+  labels:
+    app.kubernetes.io/name: opensearch
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/version: "3.2.0"
+    app.kubernetes.io/component: opensearch
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: opensearch
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+  ports:
+  - name: http
+    protocol: TCP
+    port: 9200
+  - name: transport
+    protocol: TCP
+    port: 9300
+  - name: metrics
+    protocol: TCP
+    port: 9600

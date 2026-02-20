@@ -1,0 +1,15 @@
+# Source: opentelemetry-demo/charts/grafana/templates/clusterrole.yaml
+kind: ClusterRole
+apiVersion: rbac.authorization.k8s.io/v1
+metadata:
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/version: "12.1.1"
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+  name: grafana-clusterrole
+rules:
+  - apiGroups: [""] # "" indicates the core API group
+    resources: ["configmaps", "secrets"]
+    verbs: ["get", "watch", "list"]

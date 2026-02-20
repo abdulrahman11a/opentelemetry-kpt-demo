@@ -1,0 +1,30 @@
+# Source: opentelemetry-demo/charts/opensearch/templates/service.yaml
+kind: Service
+apiVersion: v1
+metadata:
+  name: opensearch-headless
+  labels:
+    app.kubernetes.io/name: opensearch
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/version: "3.2.0"
+    app.kubernetes.io/component: opensearch
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+  annotations:
+    service.alpha.kubernetes.io/tolerate-unready-endpoints: "true"
+spec:
+  clusterIP: None # This is needed for statefulset hostnames like opensearch-0 to resolve
+  # Create endpoints also if the related pod isn't ready
+  publishNotReadyAddresses: true
+  selector:
+    app.kubernetes.io/name: opensearch
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+  ports:
+  - name: http
+    port: 9200
+  - name: transport
+    port: 9300
+  - name: metrics
+    port: 9600

@@ -1,0 +1,27 @@
+# Source: opentelemetry-demo/charts/grafana/templates/configmap-dashboard-provider.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/version: "12.1.1"
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo
+  name: grafana-config-dashboards
+  namespace: otel-demo
+data:
+  provider.yaml: |-
+    apiVersion: 1
+    providers:
+      - name: 'sidecarProvider'
+        orgId: 1
+        folder: ''
+        folderUid: ''
+        type: file
+        disableDeletion: false
+        allowUiUpdates: false
+        updateIntervalSeconds: 30
+        options:
+          foldersFromFilesStructure: false
+          path: /tmp/dashboards

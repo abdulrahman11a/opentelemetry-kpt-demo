@@ -1,0 +1,74 @@
+# Source: opentelemetry-demo/templates/component.yaml
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: product-catalog
+  labels:
+    opentelemetry.io/name: product-catalog
+    app.kubernetes.io/component: product-catalog
+    app.kubernetes.io/name: product-catalog
+    app.kubernetes.io/version: "2.1.3"
+    app.kubernetes.io/part-of: opentelemetry-demo
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/managed-by: kpt
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      opentelemetry.io/name: product-catalog
+      app.kubernetes.io/instance: otel-kptpackage-demo
+      app.kubernetes.io/managed-by: kpt
+      app.kubernetes.io/part-of: opentelemetry-demo
+  template:
+    metadata:
+      labels:
+        opentelemetry.io/name: product-catalog
+        app.kubernetes.io/component: product-catalog
+        app.kubernetes.io/name: product-catalog
+        app.kubernetes.io/instance: otel-kptpackage-demo
+        app.kubernetes.io/managed-by: kpt
+        app.kubernetes.io/part-of: opentelemetry-demo
+    spec:
+      serviceAccountName: opentelemetry-demo
+      containers:
+        - name: product-catalog
+          image: 'ghcr.io/open-telemetry/demo:2.1.3-product-catalog'
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+              name: service
+          env:
+            - name: OTEL_SERVICE_NAME
+              valueFrom:
+                fieldRef:
+                  apiVersion: v1
+                  fieldPath: metadata.labels['app.kubernetes.io/component']
+            - name: OTEL_COLLECTOR_NAME
+              value: otel-collector
+            - name: OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE
+              value: cumulative
+            - name: PRODUCT_CATALOG_PORT
+              value: "8080"
+            - name: PRODUCT_CATALOG_RELOAD_INTERVAL
+              value: "10"
+            - name: FLAGD_HOST
+              value: flagd
+            - name: FLAGD_PORT
+              value: "8013"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://$(OTEL_COLLECTOR_NAME):4317
+            - name: GOMEMLIMIT
+              value: 16MiB
+            - name: OTEL_RESOURCE_ATTRIBUTES
+              value: service.name=$(OTEL_SERVICE_NAME),service.namespace=opentelemetry-demo,service.version=2.1.3
+          resources:
+            limits:
+              memory: 20Mi
+          volumeMounts:
+            - name: product-catalog-products
+              mountPath: /usr/src/app/products
+      volumes:
+        - name: product-catalog-products
+          configMap:
+            name: product-catalog-products

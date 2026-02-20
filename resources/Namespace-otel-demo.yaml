@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: otel-demo
+  labels:
+    app.kubernetes.io/instance: otel-kptpackage-demo
+    app.kubernetes.io/managed-by: kpt
+    app.kubernetes.io/part-of: opentelemetry-demo

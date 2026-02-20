@@ -1,0 +1,7 @@
+apiVersion: kpt.dev/v1alpha1
+kind: ResourceGroup
+metadata:
+  name: inventory-23298402
+  namespace: otel-demo
+  labels:
+    cli-utils.sigs.k8s.io/inventory-id: 9836181cd8af81fc841ee72a731badf1c75839cd-1771546433595734696

@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: set-labels
+  annotations:
+    config.kubernetes.io/local-config: "true"
+data:
+  app.kubernetes.io/instance: otel-kptpackage-demo
+  app.kubernetes.io/managed-by: kpt
+  app.kubernetes.io/part-of: opentelemetry-demo

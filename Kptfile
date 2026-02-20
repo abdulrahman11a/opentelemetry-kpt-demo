@@ -1,0 +1,12 @@
+apiVersion: kpt.dev/v1
+kind: Kptfile
+metadata:
+  name: opentelemetry-kpt-package
+  annotations:
+    config.kubernetes.io/local-config: "true"
+info:
+  description: OpenTelemetry Demo packaged with kpt for GitOps-friendly deployment
+pipeline:
+  mutators:
+    - image: gcr.io/kpt-fn/set-labels:v0.2.0
+      configPath: functions/set-labels.yaml
