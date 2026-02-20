@@ -1,21 +1,45 @@
-# opentelemetry-kpt-package
+# OpenTelemetry kpt Package
 
-## Description
-sample description
+A kpt package demonstrating the **configuration-as-data** approach using the OpenTelemetry demo application.
+
+## What this package does
+
+- Packages the OpenTelemetry demo as a kpt package
+- Splits the monolithic YAML into individual files per resource
+- Uses `set-labels` pipeline to manage labels across all 84 resources
+
+## Prerequisites
+
+- [kpt](https://kpt.dev/installation/)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
+- A Kubernetes cluster (minikube, GKE, etc.)
 
 ## Usage
 
-### Fetch the package
-`kpt pkg get REPO_URI[.git]/PKG_PATH[@VERSION] opentelemetry-kpt-package`
-Details: https://kpt.dev/reference/cli/pkg/get/
-
-### View package content
-`kpt pkg tree opentelemetry-kpt-package`
-Details: https://kpt.dev/reference/cli/pkg/tree/
-
-### Apply the package
+### 1. Fetch the package
+```bash
+kpt pkg get https://github.com/abdulrahman11a/opentelemetry-kpt-demo.git
 ```
-kpt live init opentelemetry-kpt-package
-kpt live apply opentelemetry-kpt-package --reconcile-timeout=2m --output=table
+
+### 2. Run the pipeline
+```bash
+kpt fn render .
 ```
-Details: https://kpt.dev/reference/cli/live/
+
+### 3. Deploy
+```bash
+kpt live init . --namespace otel-demo
+kpt live apply .
+```
+
+## Package structure
+```
+opentelemetry-kpt-package/
+├── Kptfile                 # Pipeline definition
+├── functions/
+│   └── set-labels.yaml     # Labels configuration
+└── resources/              # Individual resource files
+    ├── Deployment-frontend.yaml
+    ├── Service-frontend.yaml
+    └── ...
+```
